@@ -1,5 +1,7 @@
 # Hostel Management System (MERN)
 
+[![CI](https://github.com/twayibsmk/hostel/actions/workflows/ci.yml/badge.svg)](https://github.com/twayibsmk/hostel/actions/workflows/ci.yml)
+
 A web app to manage a hostel: students, rooms and allotment, fees, complaints, mess and notifications.
 Two roles: **Admin (warden)** and **Student**.
 
@@ -68,14 +70,14 @@ New students can also register on the login page. Students added by the admin ge
 - Admin can reset a student's password; every user can change their own (Account page)
 - The app shows clear messages when the server is down, and the server refuses to start if `.env` is missing
 
-## How a request flows (good for viva)
+## How a request flows
 React page -> `api()` in `api.js` -> Express route -> `login` / `adminOnly` middleware -> Mongoose model -> MongoDB -> JSON back to the page.
 
 ## Deploy everything on Vercel (free)
 The website and the API deploy together as one Vercel project (`api/index.js` runs the Express app from `server/`).
 1. Create a free MongoDB Atlas database. Allow `0.0.0.0/0` under Network Access. Copy the connection string and put `/hostel` before the `?`.
 2. Put the string in `server/.env` as `MONGO_URI` and run `npm run seed` once on your computer (creates the admin and sample students).
-3. Push this whole folder to GitHub (the `api`, `client`, `server` folders and `vercel.json` must be at the top level).
+3. Push the repository to GitHub (the `api`, `client`, `server` folders and `vercel.json` must be at the top level).
 4. In Vercel: Add New Project, pick the repo, leave **Root Directory empty**, Framework Preset **Other**.
 5. Add environment variables `MONGO_URI` and `JWT_SECRET` (any long random text). Do not add `VITE_API_URL`.
-6. Deploy, then open the link and login with `admin@hostel.com` / `admin123`.
+6. Deploy, then open the link, log in with `admin@hostel.com` / `admin123` and **change that password straight away** on the Account page.
